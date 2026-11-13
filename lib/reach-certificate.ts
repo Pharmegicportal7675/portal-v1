@@ -118,13 +118,15 @@ export function hasNewerReachCertificate(
   );
 }
 
-/** True when admin may issue a renewed RC (no active cert; at least one expired or past validity). */
+/**
+ * True when admin may issue the next-year RC from the latest certificate
+ * (active or expired). Duplicate years/periods are blocked at submit time.
+ */
 export function canRenewReachForChemical(
   certs: ReachCertificateRecord[],
   validityDate: string | null | undefined
 ): boolean {
-  if (certs.some((c) => isActiveReachCertificate(c))) return false;
-  if (certs.some((c) => getReachCertificateStatus(c) === 'expired')) return true;
+  if (certs.some((c) => getReachCertificateStatus(c) !== 'revoked')) return true;
   return getSubstanceRcBadgeStatus(null, validityDate) === 'expired';
 }
 

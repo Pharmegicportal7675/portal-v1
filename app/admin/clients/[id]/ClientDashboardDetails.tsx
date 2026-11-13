@@ -1121,7 +1121,7 @@ export default function ClientDashboardDetails({
       return;
     }
     if (!row.canRenew) {
-      toast.error('An active CT certificate already exists. Renew when the latest certificate has expired.');
+      toast.error('This CT certificate cannot be renewed.');
       return;
     }
     openRenewRcModal(row.clientChem as ClientChemRow, row.latestCert.id);

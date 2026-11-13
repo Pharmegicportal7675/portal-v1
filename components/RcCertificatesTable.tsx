@@ -831,7 +831,7 @@ export default function RcCertificatesTable({
                     const superseded = hasNewerReachCertificate(siblingCerts, cert as any);
                     const canRenewRow =
                       cc &&
-                      status === 'expired' &&
+                      status !== 'revoked' &&
                       !superseded &&
                       canRenewReachForChemical(siblingCerts, cc.validity_date);
 
