@@ -785,7 +785,7 @@ export default function ClientDashboardDetails({
       chemical_name: cc.chemicals?.chemical_name || '',
       cas_number: cc.chemicals?.cas_number || '',
       ec_number: cc.chemicals?.ec_number || '',
-      tonnage_band: cc.chemicals?.tonnage_band || '',
+      tonnage_band: targetRc?.tonnage_band?.trim() || cc.chemicals?.tonnage_band || '',
       is_intermediate_substance: Boolean(cc.chemicals?.is_intermediate_substance),
       registration_number:
         targetRc?.registration_number?.trim() || cc.registration_number?.trim() || '',
