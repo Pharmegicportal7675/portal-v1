@@ -2247,6 +2247,7 @@ export default function ClientDashboardDetails({
                 <th className="px-6 py-4">Substance</th>
                 <th className="px-6 py-4 text-right">Quantity (MT)</th>
                 <th className="px-6 py-4">Submitted</th>
+                <th className="px-6 py-4">PO Date</th>
                 <th className="px-6 py-4">Status</th>
                 <th className="px-6 py-4 text-center">Actions</th>
               </tr>
@@ -2254,7 +2255,7 @@ export default function ClientDashboardDetails({
             <tbody className="divide-y divide-slate-100">
               {tccHistory.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-6 py-12 text-center text-slate-400 font-medium">
+                  <td colSpan={8} className="px-6 py-12 text-center text-slate-400 font-medium">
                     {currentUserRole === 'CLIENT'
                       ? 'No TCC applications yet. Click "Apply for TCC" to submit your first request.'
                       : 'No TCC applications for this client.'}
@@ -2291,6 +2292,9 @@ export default function ClientDashboardDetails({
                       </td>
                       <td className="px-6 py-4 text-slate-600 font-medium" suppressHydrationWarning>
                         {new Date(app.created_at).toLocaleDateString('en-GB')}
+                      </td>
+                      <td className="px-6 py-4 text-slate-600 font-medium" suppressHydrationWarning>
+                        {app.export_date ? new Date(app.export_date).toLocaleDateString('en-GB') : '—'}
                       </td>
                       <td className="px-6 py-4">
                         <span className={`inline-flex items-center gap-1.5 text-xs font-bold ${statusInfo.className}`}>
