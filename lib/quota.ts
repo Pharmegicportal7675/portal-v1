@@ -36,7 +36,7 @@ const TONNAGE_BAND_QUOTA: Record<string, number> = {
   '10-100 tonnes': 100,
   '100-1000 tonnes': 1000,
   '1-1000 tonnes': 1000,
-  '1000+ tonnes': 20000,
+  '1000+ tonnes': 50000,
 };
 
 /** Prefer certificate tonnage, then chemical registry band; empty → fallback (default "None"). */
